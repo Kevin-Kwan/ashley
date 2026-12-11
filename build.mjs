@@ -48,7 +48,7 @@ async function staticassets() {
   const r = await postcss([
     psass(),
     autoprefixer(),
-    cssnano({ preset: "default" }),
+    cssnano(),
   ]).process(await fs.readFile("./src/styles/root.scss"), {
     from: "./src/styles/root.scss",
     to: "./dist/static/theme.css",
@@ -134,4 +134,7 @@ async function watch() {
   await Promise.all([serverContext.watch(), clientContext.watch()])
 }
 
-;(process.argv.includes("dev") ? watch : build)().catch(console.error)
+;(process.argv.includes("dev") ? watch : build)().catch(error => {
+  console.error(error)
+  process.exitCode = 1
+})
